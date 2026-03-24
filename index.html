@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>WSET Level 2 — Quiz Prep</title>
+<meta name="description" content="150 MCQs across 25 chapters for WSET Level 2 Award in Wines exam preparation">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍷</text></svg>">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body,#root{height:100%;overflow:hidden}
+body{font-family:Georgia,'Times New Roman',serif;background:#050505;color:#e8e4df;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:2px}::-webkit-scrollbar-track{background:transparent}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+button{font-family:inherit}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const{useState,useMemo,useCallback,useEffect,useRef}=React;
+
+const Q=[
+{ch:1,q:"In the WSET SAT, which colour description indicates a white wine with a noticeable hint of orange or brown?",o:["Lemon","Lemon-green","Gold","Amber"],a:2,w:"Gold indicates a hint of orange or brown in a white wine.",x:"Lemon is the most common white wine colour with no orange tint."},
+{ch:1,q:"When assessing aroma intensity, if aromas are immediately apparent when you insert your nose into the glass, the intensity is:",o:["Light","Medium","Pronounced","Deep"],a:2,w:"Pronounced means aromas are immediately apparent without effort.",x:"Light means aromas are faint and hard to detect even after swirling."},
+{ch:1,q:"Which type of aromas are created by post-fermentation winemaking processes such as oak contact?",o:["Primary aromas","Secondary aromas","Tertiary aromas","Varietal aromas"],a:1,w:"Secondary aromas come from post-fermentation winemaking, including oak-derived vanilla and smoke.",x:"Tertiary aromas come from the ageing process, not from winemaking techniques."},
+{ch:1,q:"A wine described as 'off-dry' in the SAT sweetness scale means:",o:["Completely dry with no sugar","A tiny amount of detectable sugar","A distinct presence of sugar","Very sweet"],a:1,w:"Off-dry means a tiny amount of sugar is detectable on the tongue.",x:"Dry means no sugar or levels too low to detect."},
+{ch:1,q:"What is the main factor contributing to body in most wines?",o:["Tannin","Acidity","Alcohol","Residual sugar"],a:2,w:"For most wines, alcohol is the main factor contributing to body.",x:"High acidity actually makes wine feel lighter in body."},
+{ch:1,q:"What are the four criteria used to assess wine quality in the SAT?",o:["Colour, aroma, flavour, finish","Balance, length, intensity, complexity","Sweetness, acidity, tannin, alcohol","Appearance, nose, palate, conclusions"],a:1,w:"Balance, length/finish, intensity, and complexity are the four quality criteria.",x:"Appearance, nose, palate, conclusions are the four sections of the SAT, not quality criteria."},
+{ch:1,q:"In-bottle ageing protected from oxygen can develop tertiary aromas such as:",o:["Vanilla and coconut","Petrol (gasoline), honey, and mushroom","Butter and cream","Toast and smoke"],a:1,w:"Protected ageing in bottle produces petrol, honey, and mushroom tertiary aromas.",x:"Vanilla and coconut are secondary aromas from oak contact."},
+{ch:1,q:"At what alcohol level (abv) is a still wine classified as 'high' in the SAT?",o:["Above 11%","Above 12%","Above 13.5%","Above 14%"],a:3,w:"High alcohol for still wines is 14% abv and above.",x:"11-13.9% covers the low and medium categories."},
+{ch:2,q:"Sweetness in food tends to make a dry wine seem:",o:["More fruity and sweeter","Less acidic and smoother","More drying, bitter, and less fruity","More aromatic"],a:2,w:"Sweet food makes dry wine taste more drying, bitter, more acidic, less fruity.",x:"Sweet food reduces perceived fruitiness in wine."},
+{ch:2,q:"Which food component makes wine seem less drying, less bitter, and more fruity?",o:["Sweetness","Umami","Salt","Chilli heat"],a:2,w:"Salt makes wine seem less drying/bitter/acidic and more fruity.",x:"Umami makes wine harder: more drying, bitter, less fruity."},
+{ch:2,q:"When pairing wine with dessert, the wine should:",o:["Be drier than the dessert","Have higher sweetness than the dish","Match the dish's sweetness","Be sparkling"],a:1,w:"The wine should be sweeter than the dish.",x:"A drier wine will taste sharp and bitter against sweet food."},
+{ch:2,q:"Umami-rich foods (aged cheese, miso) have which effect on wine?",o:["Make wine softer and fruitier","Make wine more drying, bitter, acidic","No significant effect","Make wine sweeter"],a:1,w:"Umami hardens wine: more drying, bitter, acidic, less fruity.",x:"Umami makes wine taste harder, not softer."},
+{ch:2,q:"Acidity in food generally makes wine taste:",o:["More acidic","Less drying and more sweet and fruity","More tannic","More alcoholic"],a:1,w:"Acid in food counterbalances wine acidity, making wine seem fruitier.",x:"Food acid reduces rather than increases perceived wine acidity."},
+{ch:2,q:"Chilli heat in food affects alcohol perception by:",o:["Reducing it","No effect","Increasing the burning sensation","Making wine sweeter"],a:2,w:"Chilli amplifies the burning sensation from alcohol.",x:"Chilli heat intensifies rather than reduces alcohol perception."},
+{ch:3,q:"Oaked Chardonnay should be served at:",o:["Well chilled: 6-8°C","Chilled: 7-10°C","Lightly chilled: 10-13°C","Room temp: 15-18°C"],a:2,w:"Full-bodied whites are served lightly chilled at 10-13°C.",x:"6-8°C is for sweet wines; too cold for oaked Chardonnay."},
+{ch:3,q:"Cork taint is caused by:",o:["Sulfur dioxide","Tartaric acid","TCA (Trichloroanisole)","Acetic acid"],a:2,w:"TCA from contaminated cork causes cork taint.",x:"SO₂ is a preservative, not a fault cause."},
+{ch:3,q:"An oxidised wine will show:",o:["Fresh citrus, pale colour","Wet cardboard, muted fruit","Honey/caramel, brown colour, no freshness","Pronounced florals"],a:2,w:"Oxidised wine is browner with honey/caramel aromas, lacking freshness.",x:"Wet cardboard is cork taint (TCA), not oxidation."},
+{ch:3,q:"Cork-sealed wines should be stored on their side to:",o:["Prevent label fading","Keep the cork moist","Reduce vibration","Slow ageing"],a:1,w:"Side storage keeps cork moist, preventing air ingress.",x:"Label preservation is not a WSET storage concern."},
+{ch:3,q:"Sparkling wines are best served at:",o:["Well chilled: 6-10°C","Lightly chilled: 10-13°C","Room temp: 15-18°C","Very cold: 2-4°C"],a:0,w:"Sparkling wines are served well chilled at 6-10°C.",x:"Room temperature causes excessive fizz loss."},
+{ch:4,q:"Véraison is when grapes:",o:["Flower","Set fruit","Begin to change colour and start ripening","Are harvested"],a:2,w:"Véraison: grapes lose green colour, whites turn golden, blacks turn purple.",x:"Flowering occurs in spring."},
+{ch:4,q:"A 'cool' climate has an average growing season temperature of:",o:["Below 14°C","Below 16.5°C","16.5-18.5°C","18.5-21°C"],a:1,w:"Cool = average growing season temp of 16.5°C or below.",x:"16.5-18.5°C is moderate, not cool."},
+{ch:4,q:"Most vineyards are located between:",o:["10-30° N/S","20-40° N/S","30-50° N/S","40-60° N/S"],a:2,w:"Most vineyards fall between 30° and 50° latitude.",x:"10-30° is generally too hot."},
+{ch:4,q:"Noble rot requires:",o:["Constant heavy rain","Damp misty mornings + warm dry afternoons","Prolonged drought","Cool temperatures + wind"],a:1,w:"Noble rot needs morning moisture to grow, then dry afternoons to limit damage.",x:"Constant rain causes destructive grey rot."},
+{ch:4,q:"France's highest quality classification is:",o:["IGP","Vin de France","AOP / AOC","Landwein"],a:2,w:"AOP/AOC is the French PDO — highest classification.",x:"IGP is the lower-tier PGI."},
+{ch:4,q:"Italy's PDO equivalent is:",o:["IGT","DOC / DOCG","Vino de la Tierra","Qualitätswein"],a:1,w:"DOC and DOCG are Italy's PDO classifications.",x:"IGT is Italy's PGI, one level below."},
+{ch:4,q:"Higher altitude vineyards are:",o:["Warmer","Wetter","Cooler","Unaffected"],a:2,w:"Temperatures drop with altitude.",x:"Higher altitude cools, not warms."},
+{ch:5,q:"In red winemaking, pressing happens:",o:["Before fermentation","During fermentation","After fermentation","After bottling"],a:2,w:"Reds are pressed after fermentation.",x:"Whites are pressed before fermentation."},
+{ch:5,q:"White wine fermentation temperature range:",o:["5-10°C","12-22°C","20-32°C","30-40°C"],a:1,w:"Whites ferment at 12-22°C to preserve fruity aromas.",x:"20-32°C is for red wines."},
+{ch:5,q:"Malolactic conversion is carried out by:",o:["Yeast","Bacteria","Fungi","Enzymes"],a:1,w:"Bacteria carry out MLF, lowering acidity, adding buttery flavours.",x:"Yeast does alcoholic fermentation, not MLF."},
+{ch:5,q:"New-oak barrels add which flavours?",o:["Green apple, citrus","Vanilla, coconut, cloves","Petrol, honey","Biscuit, bread dough"],a:1,w:"New oak adds vanilla, coconut, charred wood, spice.",x:"Green apple and citrus are primary grape aromas."},
+{ch:5,q:"Port is made sweet by:",o:["Yeast filtration","Adding sweetness post-fermentation","Adding grape spirit (fortification)","Noble-rot sugars"],a:2,w:"Grape spirit kills yeast before all sugar ferments.",x:"Filtration is used for White Zinfandel."},
+{ch:5,q:"After draining rosé from skins, fermentation continues at:",o:["Red wine temperatures","White wine temperatures","Room temperature","It stops"],a:1,w:"Rosé fermentation continues at white wine temperatures.",x:"Rosés are rarely matured in oak."},
+{ch:5,q:"Lees contact adds:",o:["Higher tannin, deeper colour","Increased body, biscuit/bread flavours","Higher acidity, green flavours","Floral aromas, lower alcohol"],a:1,w:"Lees stirring increases body and adds biscuit/bread.",x:"Tannin and colour come from skins, not lees."},
+{ch:6,q:"Pinot Noir requires which climate?",o:["Hot","Warm","Cool to moderate","Any"],a:2,w:"Pinot Noir needs cool to moderate climates.",x:"Hot climates produce unattractively cooked flavours."},
+{ch:6,q:"Typical Pinot Noir characteristics:",o:["Deep colour, high tannin, black fruit","Pale-medium colour, high acidity, red fruit","Medium colour, low acidity, tropical","Deep colour, low acidity, dried fruit"],a:1,w:"Pinot Noir: pale-medium, high acidity, low-medium tannin, red fruit.",x:"Deep colour and high tannin are Cabernet Sauvignon."},
+{ch:6,q:"The Côte d'Or is divided into:",o:["Côte de Nuits + Côte de Beaune","Côte Chalonnaise + Mâconnais","Chablis + Côte de Nuits","Beaujolais + Côte de Beaune"],a:0,w:"Côte d'Or = Côte de Nuits (north) + Côte de Beaune (south).",x:"Chalonnaise and Mâconnais are separate Burgundy regions."},
+{ch:6,q:"Burgundy's highest vineyard tier:",o:["Bourgogne AOC","Village AOC","Premier Cru","Grand Cru"],a:3,w:"Grand Cru is the top tier.",x:"Premier Cru is second, below Grand Cru."},
+{ch:6,q:"NZ's most famous Pinot Noir region:",o:["Hawke's Bay","Marlborough","Central Otago + Martinborough","Gisborne"],a:2,w:"Central Otago and Martinborough are NZ's best Pinot Noir regions.",x:"Marlborough is famous for Sauvignon Blanc."},
+{ch:6,q:"Aged Pinot Noir develops:",o:["Tropical fruit, vanilla","Forest floor, mushroom","Blackcurrant, cedar","Green pepper, grass"],a:1,w:"Aged Pinot Noir: forest floor, mushroom, earth.",x:"Blackcurrant and cedar are aged Cabernet Sauvignon."},
+{ch:7,q:"Zinfandel is genetically identical to:",o:["Sangiovese","Nebbiolo","Primitivo","Barbera"],a:2,w:"Zinfandel = Primitivo.",x:"Sangiovese is a completely different variety."},
+{ch:7,q:"Zinfandel is primarily grown in:",o:["France","Australia","California, USA","South Africa"],a:2,w:"Zinfandel is most associated with California.",x:"Not widely grown in France."},
+{ch:7,q:"White Zinfandel is:",o:["Dry, full-bodied white","Medium-sweet, pale pink rosé","Sparkling","Fortified"],a:1,w:"White Zinfandel is a medium-sweet pale pink rosé.",x:"Not dry; sweetness is its defining characteristic."},
+{ch:7,q:"Red Zinfandel from California has:",o:["Light body, high acidity, red fruit","Full body, high alcohol, ripe black fruit + spice","Medium body, floral","Light body, low alcohol, green fruit"],a:1,w:"Red Zinfandel: full body, high alcohol, ripe black fruit and spice.",x:"Light body and high acidity describe Pinot Noir."},
+{ch:7,q:"Primitivo is primarily grown in:",o:["Piemonte","Puglia","Tuscany","Veneto"],a:1,w:"Primitivo is mainly grown in Puglia, southern Italy.",x:"Piemonte is known for Nebbiolo and Barbera."},
+{ch:8,q:"Riesling's defining characteristics:",o:["Low acidity, full body, tropical","High acidity, light-medium body, floral + citrus/stone fruit","Low acidity, red fruit","High tannin, full body, black fruit"],a:1,w:"Riesling: high acidity, light-medium body, floral/citrus/stone fruit.",x:"Low acidity and full body describe warm Chardonnay."},
+{ch:8,q:"German 'Prädikatswein' is classified as:",o:["PGI","PDO","Table wine","Sparkling"],a:1,w:"Prädikatswein is PDO-level in Germany.",x:"PGI in Germany = Landwein."},
+{ch:8,q:"Beerenauslese is made from:",o:["Normal-ripeness grapes","Late-harvest grapes","Individually selected overripe berries","Frozen grapes"],a:2,w:"Beerenauslese: individually selected overripe (often botrytis) berries.",x:"Kabinett is the lightest Prädikat level."},
+{ch:8,q:"Aged Riesling develops:",o:["Butter, vanilla","Petrol (gasoline)","Chocolate, coffee","Smoke, bacon"],a:1,w:"Petrol/gasoline is Riesling's signature tertiary aroma.",x:"Butter is from MLF Chardonnay."},
+{ch:8,q:"Alsace Riesling is typically:",o:["Sweet, low alcohol","Dry, more body + alcohol than German","Sparkling","Fortified"],a:1,w:"Alsace Riesling: typically dry, fuller than German styles.",x:"Most Alsace Riesling is dry."},
+{ch:8,q:"Australia's best Riesling region:",o:["Barossa Valley","Margaret River","Clare Valley + Eden Valley","Hunter Valley"],a:2,w:"Clare and Eden Valley are Australia's premier Riesling regions.",x:"Barossa is famous for Shiraz."},
+{ch:9,q:"Chenin Blanc's French home is:",o:["Burgundy","Bordeaux","Loire Valley","Rhône"],a:2,w:"Chenin Blanc's home is the Loire (Vouvray, Savennières).",x:"Burgundy = Chardonnay + Pinot Noir."},
+{ch:9,q:"Largest Chenin Blanc producer outside France:",o:["USA","Australia","Chile","South Africa"],a:3,w:"South Africa is the world's largest Chenin Blanc producer outside France.",x:"South Africa far exceeds USA volume."},
+{ch:9,q:"Sémillon blends with Sauvignon Blanc in:",o:["Loire","Bordeaux","Marlborough","Rioja"],a:1,w:"Bordeaux blends Sémillon + Sauvignon Blanc for dry and sweet wines.",x:"Loire SB is typically unblended."},
+{ch:9,q:"Tokaji Aszú is made from:",o:["Riesling","Chenin Blanc","Furmint","Muscat"],a:2,w:"Furmint is the primary Tokaji Aszú grape.",x:"Riesling is not used in Hungarian sweet wines."},
+{ch:9,q:"Hunter Valley Sémillon is typically:",o:["Full-bodied, oaked","Low alcohol, high acidity, unoaked, develops toast/honey","Blended with Chardonnay","Sweet"],a:1,w:"Hunter Valley Sémillon: low-alcohol, unoaked, high-acid, ages to toast and honey.",x:"Famously unoaked, not oaked."},
+{ch:10,q:"Chardonnay is versatile because:",o:["Very distinctive aromatics","Neutral profile, responds to climate + winemaking","Only grows in warm climates","Always sweet"],a:1,w:"Neutral character makes it adaptable across climates and styles.",x:"Chardonnay is not strongly aromatic."},
+{ch:10,q:"Cool Chardonnay (Chablis) shows:",o:["Tropical fruit, butter","Green apple, lemon, high acidity","Ripe stone fruit, vanilla","Dried fruit, honey"],a:1,w:"Chablis: green apple, lemon, high acidity, often unoaked.",x:"Tropical and butter are warm-climate + oak."},
+{ch:10,q:"Buttery character in Chardonnay comes from:",o:["Extended maceration","Malolactic conversion","Carbonic maceration","Cold stabilisation"],a:1,w:"MLF converts malic to lactic acid, adding butter.",x:"Extended maceration is for reds."},
+{ch:10,q:"Warm Chardonnay typically shows:",o:["Green apple, lemon, mineral","Tropical fruit, peach, lower acidity","Red cherry, strawberry","Floral, herbal"],a:1,w:"Warm climate = riper tropical/stone fruit, softer acidity.",x:"Green apple and lemon are cool-climate."},
+{ch:10,q:"Burgundy's primary white grape:",o:["Sauvignon Blanc","Riesling","Chardonnay","Pinot Gris"],a:2,w:"Chardonnay is Burgundy's principal white grape.",x:"Sauvignon Blanc = Loire/Bordeaux."},
+{ch:10,q:"Chardonnay is a main grape in:",o:["Port","Champagne","Sherry","Asti"],a:1,w:"One of three main Champagne grapes.",x:"Sherry uses Palomino."},
+{ch:11,q:"Sauvignon Blanc's typical aromas:",o:["Vanilla, butter, toast","Green fruit, grass, passion fruit","Red fruit, spice","Rose, lychee"],a:1,w:"SB: green/herbaceous, citrus, tropical fruit aromas.",x:"Vanilla/butter are oaked Chardonnay."},
+{ch:11,q:"Sancerre and Pouilly-Fumé are in:",o:["Bordeaux","Burgundy","Loire Valley","Alsace"],a:2,w:"Both are Loire Valley Sauvignon Blanc appellations.",x:"Bordeaux SB is usually blended with Sémillon."},
+{ch:11,q:"NZ's most famous Sauvignon Blanc region:",o:["Central Otago","Hawke's Bay","Martinborough","Marlborough"],a:3,w:"Marlborough made NZ world-famous for Sauvignon Blanc.",x:"Central Otago = Pinot Noir."},
+{ch:11,q:"In Bordeaux, Sauvignon Blanc is commonly:",o:["Single-varietal, oaked","Blended with Sémillon","Made sparkling","Used for rosé"],a:1,w:"Bordeaux whites blend SB with Sémillon.",x:"Single-varietal unoaked SB = Loire style."},
+{ch:11,q:"NZ vs Loire Sauvignon Blanc:",o:["NZ less aromatic, more mineral","NZ more tropical and passion fruit","NZ more oaked","NZ less acidic"],a:1,w:"NZ SB is more intensely aromatic with tropical character.",x:"Loire is more restrained with mineral notes."},
+{ch:12,q:"Italian Pinot Grigio is typically:",o:["Full body, tropical, spice","Light body, dry, subtle pear + lemon","Floral, sweet","High tannin, dark"],a:1,w:"Italian PG: light, dry, crisp, subtle fruit.",x:"Full body + spice = Alsace Pinot Gris."},
+{ch:12,q:"Alsace Pinot Gris is typically:",o:["Light and crisp like Italian","Fuller-bodied, richer, sometimes off-dry","Sparkling","Red wine"],a:1,w:"Alsace PG: fuller, richer, sometimes off-dry.",x:"Light/crisp is Italian style."},
+{ch:12,q:"Pinot Grigio/Gris is a mutation of:",o:["Chardonnay","Pinot Noir","Sauvignon Blanc","Riesling"],a:1,w:"Pinot Gris is a colour mutation of Pinot Noir.",x:"Chardonnay is a separate variety."},
+{ch:13,q:"Gewurztraminer's distinctive aromas:",o:["Green apple, mineral","Lychee, rose, ginger (pronounced)","Blackcurrant, cedar","Grass, gooseberry"],a:1,w:"Gewurz: pronounced lychee, rose petal, ginger.",x:"Green apple/mineral = Chablis or Riesling."},
+{ch:13,q:"Viognier wines typically have:",o:["Light body, high acidity","Full body, low-medium acidity, peach + apricot","High tannin, black fruit","Light body, citrus"],a:1,w:"Viognier: full body, low-medium acidity, peach/apricot.",x:"Viognier is not light or high acid."},
+{ch:13,q:"Albariño is the signature grape of:",o:["Rioja","Rías Baixas, NW Spain","Douro, Portugal","Burgundy"],a:1,w:"Albariño = Rías Baixas in Galicia.",x:"Rioja = Tempranillo reds."},
+{ch:13,q:"Which grape has the LOWEST acidity?",o:["Riesling","Sauvignon Blanc","Gewurztraminer","Chenin Blanc"],a:2,w:"Gewurztraminer has characteristically low-medium acidity.",x:"Riesling is known for high acidity."},
+{ch:14,q:"Merlot vs Cabernet Sauvignon:",o:["Higher tannin, more blackcurrant","Lower tannin, softer, red plum","Higher acidity, herbal","Less colour, lighter"],a:1,w:"Merlot: softer, medium tannin, plum, rounder texture.",x:"High tannin + blackcurrant = Cab Sauv."},
+{ch:14,q:"Merlot dominates Bordeaux's:",o:["Left Bank","Right Bank (St-Émilion, Pomerol)","Both equally","Neither"],a:1,w:"Merlot dominates the Right Bank's clay soils.",x:"Left Bank = Cabernet Sauvignon."},
+{ch:14,q:"Merlot's typical fruit flavours:",o:["Blackcurrant, black cherry","Red plum, strawberry, black cherry","Green apple, pear","Passion fruit"],a:1,w:"Merlot: red plum, strawberry, black cherry.",x:"Blackcurrant = Cabernet Sauvignon."},
+{ch:14,q:"Outside France, a major Merlot producer:",o:["Germany","Chile","New Zealand","Austria"],a:1,w:"Chile is a major Merlot producer.",x:"Germany is too cool for large-scale Merlot."},
+{ch:15,q:"Cabernet Sauvignon's hallmarks:",o:["Low tannin, light body","High tannin, full body, blackcurrant, often oaked","Medium tannin, plum","Low tannin, floral"],a:1,w:"Cab Sauv: high tannin, deep colour, full body, blackcurrant.",x:"Low tannin/light body = Pinot Noir."},
+{ch:15,q:"Bordeaux Left Bank is dominated by:",o:["Merlot","Pinot Noir","Cabernet Sauvignon","Syrah"],a:2,w:"Cab Sauv dominates Left Bank gravel soils.",x:"Merlot = Right Bank."},
+{ch:15,q:"Napa Cab Sauv vs Bordeaux:",o:["Lighter, higher acidity","Riper, more fruit, full body, ripe tannins","More herbaceous, lower alcohol","Unoaked"],a:1,w:"Napa warmth produces riper, fruit-forward Cabernets.",x:"Bordeaux is more restrained with firmer tannins."},
+{ch:15,q:"Chile's top Cab Sauv region:",o:["Casablanca","Maipo Valley","Bío Bío","Limarí"],a:1,w:"Maipo Valley is Chile's most famous Cab Sauv region.",x:"Casablanca is cool-climate, better for whites."},
+{ch:16,q:"Syrah's ancestral home:",o:["Barossa Valley","Northern Rhône","Rioja","Napa Valley"],a:1,w:"Northern Rhône: Côte-Rôtie, Hermitage.",x:"Barossa makes great Shiraz but the grape is from the Rhône."},
+{ch:16,q:"Northern Rhône Syrah shows:",o:["Light body, red fruit","Medium-full body, black pepper, dark fruit, floral/smoky","Full body, jammy, chocolate","Light body, green fruit"],a:1,w:"N. Rhône Syrah: black pepper, dark fruit, violet/smoke.",x:"Jammy + chocolate = warm Australian Shiraz."},
+{ch:16,q:"Barossa Shiraz is typically:",o:["Light, peppery","Full body, ripe black fruit, chocolate, oaky vanilla","Rosé style","Sparkling"],a:1,w:"Barossa: full body, rich, ripe fruit, chocolate, oak.",x:"Light/peppery = cooler climate Syrah."},
+{ch:16,q:"GSM blends are found in:",o:["Hermitage","Châteauneuf-du-Pape / Côtes du Rhône","Saint-Joseph","Cornas"],a:1,w:"Southern Rhône uses Grenache-Syrah-Mourvèdre.",x:"Hermitage is Northern Rhône, 100% Syrah."},
+{ch:17,q:"Gamay produces wines in:",o:["Bordeaux","Burgundy Côte d'Or","Beaujolais","Alsace"],a:2,w:"Gamay is the signature grape of Beaujolais.",x:"Côte d'Or uses Pinot Noir."},
+{ch:17,q:"Beaujolais wines are typically:",o:["High tannin, full body","Low tannin, high acidity, light body, red fruit","Medium tannin, black fruit","High tannin, dried fruit"],a:1,w:"Beaujolais: light, fruity, low tannin, cherry + raspberry.",x:"High tannin is the opposite of Gamay."},
+{ch:17,q:"Beaujolais' top quality tier:",o:["Beaujolais AOC","Beaujolais-Villages","Beaujolais Cru","Beaujolais Nouveau"],a:2,w:"The 10 Crus (Morgon, Fleurie, etc.) are highest quality.",x:"Nouveau is a young style, not a quality tier."},
+{ch:18,q:"Grenache requires which climate?",o:["Cool","Moderate","Warm","Any"],a:2,w:"Grenache needs warm climates to ripen fully.",x:"Grenache struggles in cool climates."},
+{ch:18,q:"Grenache-based wines typically have:",o:["Deep colour, high tannin","Medium tannin, pale colour, high alcohol, red fruit + spice","Light body, floral","Full body, green fruit"],a:1,w:"Grenache: medium tannin, pale, high alcohol, red fruit.",x:"Deep colour/high tannin = Cab Sauv/Syrah."},
+{ch:18,q:"Grenache dominates which Rhône appellation?",o:["Côte-Rôtie","Hermitage","Châteauneuf-du-Pape","Condrieu"],a:2,w:"Grenache dominates Châteauneuf-du-Pape.",x:"Côte-Rôtie and Hermitage = Syrah."},
+{ch:19,q:"Tempranillo is the principal grape of:",o:["Rías Baixas","Priorat","Rioja + Ribera del Duero","Jerez"],a:2,w:"Tempranillo dominates both Rioja and Ribera del Duero.",x:"Rías Baixas = white Albariño."},
+{ch:19,q:"Rioja 'Reserva' indicates:",o:["No oak","Minimum barrel + bottle ageing","Only Garnacha","Young, same-year release"],a:1,w:"Reserva = specific minimum ageing requirements.",x:"Joven Rioja has minimal oak."},
+{ch:19,q:"In Ribera del Duero, Tempranillo is called:",o:["Garnacha","Tinto Fino / Tinta del País","Cencibel","Monastrell"],a:1,w:"Ribera del Duero calls it Tinto Fino.",x:"Garnacha is a different grape."},
+{ch:19,q:"Traditional Rioja ageing uses:",o:["French oak","American oak","Stainless steel only","Hungarian oak"],a:1,w:"American oak is traditional for Rioja (vanilla, coconut).",x:"French oak is increasingly used but American is traditional."},
+{ch:20,q:"Malbec's signature country:",o:["Chile","South Africa","Argentina","Portugal"],a:2,w:"Argentina (Mendoza) is the world's leading Malbec producer.",x:"Chile = Carmenère."},
+{ch:20,q:"Carmenère's signature country:",o:["Argentina","Chile","South Africa","Australia"],a:1,w:"Carmenère is Chile's signature grape.",x:"Argentina = Malbec."},
+{ch:20,q:"Pinotage is a cross of:",o:["Cab Sauv + Merlot","Pinot Noir + Cinsaut","Syrah + Grenache","Pinot Noir + Cab Franc"],a:1,w:"Pinotage = Pinot Noir × Cinsaut, created in South Africa.",x:"Cab Sauv + Merlot are blending partners, not crossed."},
+{ch:20,q:"Pinotage's home country:",o:["New Zealand","Chile","Argentina","South Africa"],a:3,w:"Pinotage was created in and is unique to South Africa.",x:"Other countries have different signatures."},
+{ch:21,q:"Cortese makes which wine?",o:["Soave","Gavi","Verdicchio","Fiano di Avellino"],a:1,w:"Cortese = Gavi from Piemonte.",x:"Soave = Garganega."},
+{ch:21,q:"Garganega is the principal grape of:",o:["Gavi","Soave","Chianti","Barolo"],a:1,w:"Garganega = Soave DOC.",x:"Gavi = Cortese."},
+{ch:21,q:"Fiano is grown in:",o:["Piemonte","Tuscany","Campania (Southern Italy)","Sicily"],a:2,w:"Fiano = Campania (Fiano di Avellino DOCG).",x:"Piemonte = Cortese."},
+{ch:22,q:"Nebbiolo makes:",o:["Chianti + Brunello","Barolo + Barbaresco","Soave + Gavi","Valpolicella + Amarone"],a:1,w:"Nebbiolo = Barolo + Barbaresco DOCG.",x:"Chianti + Brunello = Sangiovese."},
+{ch:22,q:"Nebbiolo wines have:",o:["Deep colour, low tannin","Pale garnet, high tannin, high acidity, tar/roses/cherry","Deep purple, tropical fruit","Medium colour, simple fruit"],a:1,w:"Nebbiolo: pale colour but very high tannin, high acidity.",x:"Pale colour despite intense tannin is counterintuitive."},
+{ch:22,q:"Barbera's key feature:",o:["Very high tannin, pale colour","Low acidity, full body","High acidity, low tannin, red cherry","Low acidity, high tannin"],a:2,w:"Barbera: high acidity, low tannin, deep colour, cherry.",x:"Nebbiolo has very high tannin, not Barbera."},
+{ch:22,q:"Corvina is key in:",o:["Barolo","Amarone + Valpolicella","Chianti","Gavi"],a:1,w:"Corvina is the main Valpolicella/Amarone grape.",x:"Barolo = Nebbiolo."},
+{ch:22,q:"Amarone uses which technique?",o:["Carbonic maceration","Appassimento (grape drying)","Noble rot","Fortification"],a:1,w:"Amarone: grapes dried on racks to concentrate sugars.",x:"Noble rot = Sauternes-style wines."},
+{ch:23,q:"Sangiovese is the principal grape of:",o:["Barolo","Chianti + Brunello di Montalcino","Valpolicella","Soave"],a:1,w:"Sangiovese = Chianti + Brunello di Montalcino.",x:"Barolo = Nebbiolo."},
+{ch:23,q:"Sangiovese flavour characteristics:",o:["Blackcurrant, cedar","Red cherry, dried herbs, high acidity, medium-high tannin","Tropical fruit, vanilla","Red plum, low acidity"],a:1,w:"Sangiovese: red cherry, herbs, high acidity, med-high tannin.",x:"Blackcurrant + cedar = Cabernet Sauvignon."},
+{ch:23,q:"Brunello di Montalcino must be 100%:",o:["Nebbiolo","Montepulciano","Sangiovese","Corvina"],a:2,w:"100% Sangiovese (locally called Brunello).",x:"Montepulciano is a different grape from Abruzzo."},
+{ch:24,q:"Traditional method second fermentation occurs in:",o:["A large tank","The individual bottle","An oak barrel","An open fermenter"],a:1,w:"Traditional method: second fermentation in the sealed bottle.",x:"Tank = Charmat method."},
+{ch:24,q:"Riddling (remuage) is for:",o:["Adding sugar","Moving yeast sediment into neck for removal","Blending base wines","Increasing CO₂"],a:1,w:"Riddling moves lees into the neck for disgorgement.",x:"Dosage (sugar) happens after disgorgement."},
+{ch:24,q:"Champagne's three main grapes:",o:["Chardonnay, SB, Riesling","Chardonnay, Pinot Noir, Meunier","PN, Gamay, Chenin","Glera, Chard, PN"],a:1,w:"Champagne = Chardonnay + Pinot Noir + Meunier.",x:"Glera = Prosecco."},
+{ch:24,q:"Dosage refers to:",o:["Assemblage","Adding wine + sugar before final corking","Autolysis","Riddling"],a:1,w:"Dosage = adding liqueur d'expédition for sweetness.",x:"Autolysis = yeast breakdown adding flavour."},
+{ch:24,q:"Prosecco is made from:",o:["Chardonnay","Pinot Grigio","Glera","Moscato"],a:2,w:"Prosecco = Glera (pear, melon, floral).",x:"Chardonnay = Champagne."},
+{ch:24,q:"Tank method vs traditional method:",o:["Different grapes","Second fermentation in tank, not bottles","No second fermentation","Uses oak"],a:1,w:"Tank method: second fermentation in a sealed tank.",x:"Both involve second fermentation."},
+{ch:24,q:"Asti DOCG is made from:",o:["Glera","Chardonnay","Moscato (Muscat)","Trebbiano"],a:2,w:"Asti = Moscato (floral, grapey, peach).",x:"Glera = Prosecco."},
+{ch:24,q:"'Brut' on sparkling wine means:",o:["Medium sweet","Dry","Sweet","Extra sweet"],a:1,w:"Brut = dry style.",x:"Demi-Sec = medium sweetness."},
+{ch:25,q:"Sherry's main grape:",o:["Pedro Ximénez","Tempranillo","Palomino","Grenache"],a:2,w:"Palomino is the primary Sherry grape.",x:"PX is for sweet PX Sherry specifically."},
+{ch:25,q:"Fino ages under a yeast layer called:",o:["Lees","Flor","Must","Solera"],a:1,w:"Flor protects the wine from oxidation.",x:"Solera is the barrel ageing system."},
+{ch:25,q:"Fino is fortified to ~:",o:["12%","15%","17%","20%"],a:1,w:"~15% allows flor to survive.",x:"17% kills flor (that's Oloroso)."},
+{ch:25,q:"Oloroso differs from Fino because:",o:["Made from PX grapes","Fortified to ~17%, killing flor, ages oxidatively","Never in oak","Undergoes MLF"],a:1,w:"Oloroso: ~17% abv, no flor, oxidative ageing.",x:"Both use Palomino."},
+{ch:25,q:"Port is made sweet by:",o:["Adding sugar","Interrupting fermentation with grape spirit","Extra-ripe grapes only","Noble rot"],a:1,w:"Grape spirit kills yeast, leaving unfermented sugar.",x:"Sugar isn't added; it's residual."},
+{ch:25,q:"Vintage Port vs Tawny Port:",o:["Different grapes","Vintage ages in bottle; Tawny in small barrels","Different country","Different fortification"],a:1,w:"Vintage = bottle matured; Tawny = oxidative barrel ageing.",x:"Both use the same Douro varieties."},
+{ch:25,q:"20-year Tawny Port tasting notes:",o:["Deep ruby, fresh black fruit","Tawny colour, walnut, coffee, caramel, dried fruit","Pale lemon, green apple","Deep purple, blackberry"],a:1,w:"Barrel ageing gives brown colour + walnut/coffee/caramel.",x:"Deep ruby + fresh fruit = young Ruby Port."},
+{ch:25,q:"Port grapes come from:",o:["Dão","Alentejo","Upper Douro","Vinho Verde"],a:2,w:"Port grapes are grown in the Upper Douro.",x:"Vinho Verde produces light whites."},
+];
+
+const CH=[{n:1,nm:"Tasting & Evaluating Wine"},{n:2,nm:"Pairing Wine & Food"},{n:3,nm:"Storage & Service"},{n:4,nm:"Grape-growing & Labelling"},{n:5,nm:"Winemaking"},{n:6,nm:"Pinot Noir"},{n:7,nm:"Zinfandel / Primitivo"},{n:8,nm:"Riesling"},{n:9,nm:"Chenin, Sémillon, Furmint"},{n:10,nm:"Chardonnay"},{n:11,nm:"Sauvignon Blanc"},{n:12,nm:"Pinot Grigio / Gris"},{n:13,nm:"Gewurz, Viognier, Albariño"},{n:14,nm:"Merlot"},{n:15,nm:"Cabernet Sauvignon"},{n:16,nm:"Syrah / Shiraz"},{n:17,nm:"Gamay"},{n:18,nm:"Grenache / Garnacha"},{n:19,nm:"Tempranillo"},{n:20,nm:"Carmenère, Malbec, Pinotage"},{n:21,nm:"Cortese, Garganega, etc."},{n:22,nm:"Nebbiolo, Barbera, Corvina"},{n:23,nm:"Sangiovese & Montepulciano"},{n:24,nm:"Sparkling Wines"},{n:25,nm:"Fortified Wines"}];
+
+const shuf=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const L=['A','B','C','D'];
+
+function App(){
+  const[ch,setCh]=useState(0);
+  const[idx,setIdx]=useState(0);
+  const[ans,setAns]=useState(null);
+  const[show,setShow]=useState(false);
+  const[sc,setSc]=useState({c:0,t:0});
+  const[done,setDone]=useState(new Set());
+  const[sf,setSf]=useState(false);
+  const[sb,setSb]=useState(false);
+  const[cs,setCs]=useState({});
+  const ref=useRef(null);
+  const[isMobile,setIsMobile]=useState(window.innerWidth<768);
+
+  useEffect(()=>{const h=()=>setIsMobile(window.innerWidth<768);window.addEventListener('resize',h);return()=>window.removeEventListener('resize',h)},[]);
+
+  const fq=useMemo(()=>{let r=ch===0?[...Q]:Q.filter(q=>q.ch===ch);return sf?shuf(r):r},[ch,sf]);
+  const tot=fq.length;const cur=fq[idx]||fq[0];
+  const pct=sc.t>0?Math.round(sc.c/sc.t*100):0;
+  const chNm=CH.find(c=>c.n===cur.ch)?.nm||'';
+
+  useEffect(()=>{setIdx(0);setAns(null);setShow(false);setSc({c:0,t:0});setDone(new Set())},[ch,sf]);
+
+  const pick=useCallback(i=>{
+    if(ans!==null)return;setAns(i);setShow(true);
+    const k=cur.ch+cur.q.slice(0,20);
+    if(!done.has(k)){const ok=i===cur.a;setSc(s=>({c:s.c+(ok?1:0),t:s.t+1}));setDone(p=>new Set(p).add(k));setCs(p=>{const o=p[cur.ch]||{c:0,t:0};return{...p,[cur.ch]:{c:o.c+(ok?1:0),t:o.t+1}}})}
+  },[ans,cur,done]);
+
+  const go=d=>{const ni=idx+d;if(ni>=0&&ni<tot){setIdx(ni);setAns(null);setShow(false);ref.current?.scrollTo(0,0)}};
+
+  useEffect(()=>{
+    const h=e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);if(ans===null){['1','2','3','4'].forEach((k,i)=>{if(e.key===k)pick(i)})}};
+    window.addEventListener('keydown',h);return()=>window.removeEventListener('keydown',h);
+  });
+
+  const sidebarStyle={width:260,background:'#0a0a0a',borderRight:'1px solid #1a1a1a',display:'flex',flexDirection:'column',flexShrink:0,...(isMobile?{position:'fixed',left:0,top:0,bottom:0,zIndex:40,transform:sb?'translateX(0)':'translateX(-100%)',transition:'transform .2s'}:{position:'relative',transform:'none'})};
+
+  return(
+    <div style={{fontFamily:"Georgia,'Times New Roman',serif",height:'100vh',display:'flex',background:'#050505',color:'#e8e4df',overflow:'hidden'}}>
+      {isMobile&&<button onClick={()=>setSb(!sb)} style={{position:'fixed',top:12,left:12,zIndex:50,width:38,height:38,borderRadius:8,background:'#151515',border:'1px solid #2a2a2a',color:'#888',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',fontSize:16}}>☰</button>}
+      {sb&&isMobile&&<div style={{position:'fixed',inset:0,background:'rgba(0,0,0,.6)',zIndex:35}} onClick={()=>setSb(false)}/>}
+
+      <div style={sidebarStyle}>
+        <div style={{padding:'22px 18px 16px',borderBottom:'1px solid #1a1a1a'}}>
+          <div style={{fontSize:15,fontWeight:700,color:'#c8a96e',letterSpacing:'.03em'}}>WSET Level 2</div>
+          <div style={{fontFamily:'monospace',fontSize:10,color:'#555',marginTop:5,letterSpacing:'.1em',textTransform:'uppercase'}}>{Q.length} QUESTIONS</div>
+        </div>
+        <div style={{flex:1,overflowY:'auto',padding:6}}>
+          <button onClick={()=>{setCh(0);setSb(false)}} style={{width:'100%',textAlign:'left',padding:'8px 10px',borderRadius:7,border:'none',background:ch===0?'#151515':'transparent',color:ch===0?'#c8a96e':'#666',fontFamily:'inherit',fontSize:13,cursor:'pointer',marginBottom:2}}>All Chapters</button>
+          {CH.map(c=>{const s=cs[c.n];const cnt=Q.filter(q=>q.ch===c.n).length;return(
+            <button key={c.n} onClick={()=>{setCh(c.n);setSb(false)}} style={{width:'100%',textAlign:'left',padding:'6px 10px',borderRadius:7,border:'none',background:ch===c.n?'#151515':'transparent',color:ch===c.n?'#c8a96e':'#666',fontFamily:'inherit',fontSize:12.5,cursor:'pointer',display:'flex',alignItems:'center',gap:6,marginBottom:1}}>
+              <span style={{fontFamily:'monospace',fontSize:9,color:'#333',width:16,textAlign:'right',flexShrink:0}}>{c.n}</span>
+              <span style={{flex:1,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{c.nm}</span>
+              <span style={{fontFamily:'monospace',fontSize:10,flexShrink:0,color:s?(s.c===s.t?'#4ade80':'#c8a96e'):'#2a2a2a'}}>{s?`${s.c}/${s.t}`:cnt}</span>
+            </button>)})}
+        </div>
+        <div style={{padding:10,borderTop:'1px solid #1a1a1a'}}>
+          <button onClick={()=>setSf(!sf)} style={{width:'100%',padding:8,borderRadius:7,border:`1px solid ${sf?'#6b5520':'#2a2a2a'}`,background:sf?'rgba(200,169,110,.08)':'#111',color:sf?'#c8a96e':'#555',fontFamily:'monospace',fontSize:10,cursor:'pointer',letterSpacing:'.08em'}}>{sf?'🔀 SHUFFLED':'SHUFFLE OFF'}</button>
+          <button onClick={()=>{setSc({c:0,t:0});setDone(new Set());setCs({});setIdx(0);setAns(null);setShow(false)}} style={{width:'100%',padding:6,borderRadius:7,border:'none',background:'transparent',color:'#444',fontFamily:'monospace',fontSize:9,cursor:'pointer',letterSpacing:'.08em',marginTop:5}}>RESET</button>
+        </div>
+      </div>
+
+      <div style={{flex:1,display:'flex',flexDirection:'column',minWidth:0}}>
+        <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'10px 20px',borderBottom:'1px solid #1a1a1a',background:'rgba(10,10,10,.8)',flexShrink:0}}>
+          <div style={{display:'flex',alignItems:'center',gap:12,marginLeft:isMobile?40:0}}>
+            <span style={{fontFamily:'monospace',fontSize:11,color:'#555'}}>Q {idx+1}/{tot}</span>
+            <div style={{width:100,height:4,background:'#151515',borderRadius:2,overflow:'hidden'}}><div style={{height:'100%',borderRadius:2,background:'linear-gradient(90deg,#806030,#c8a96e)',transition:'width .4s',width:`${(idx+1)/tot*100}%`}}/></div>
+          </div>
+          <div style={{display:'flex',alignItems:'center',gap:10}}>
+            <span style={{fontFamily:'monospace',fontSize:13}}><span style={{color:'#4ade80'}}>{sc.c}</span><span style={{color:'#2a2a2a'}}> / </span><span style={{color:'#888'}}>{sc.t}</span></span>
+            {sc.t>0&&<span style={{fontFamily:'monospace',fontSize:10,padding:'2px 7px',borderRadius:10,background:pct>=80?'rgba(16,120,60,.15)':pct>=60?'rgba(200,169,110,.1)':'rgba(120,20,20,.15)',color:pct>=80?'#4ade80':pct>=60?'#c8a96e':'#f87171'}}>{pct}%</span>}
+          </div>
+        </div>
+
+        <div ref={ref} style={{flex:1,overflowY:'auto'}}>
+          <div style={{maxWidth:640,margin:'0 auto',padding:isMobile?'32px 16px 48px':'48px 32px 64px'}}>
+            <span style={{display:'inline-block',fontFamily:'monospace',fontSize:9.5,padding:'3px 8px',borderRadius:5,background:'#151515',color:'#555',letterSpacing:'.06em',textTransform:'uppercase',marginBottom:12}}>Ch.{cur.ch} — {chNm}</span>
+            <h2 style={{fontSize:isMobile?17:20,fontWeight:500,lineHeight:1.7,color:'#e8e4df',marginBottom:28}}>{cur.q}</h2>
+            <div style={{display:'flex',flexDirection:'column',gap:8,marginBottom:28}}>
+              {cur.o.map((opt,i)=>{
+                const isC=i===cur.a,isW=i===ans&&!isC;
+                let bg='#0a0a0a',bd='#1f1f1f',col='#999',lc='#333';
+                if(ans!==null){if(isC){bg='rgba(16,120,60,.12)';bd='#166534';col='#bbf7d0';lc='#4ade80'}else if(isW){bg='rgba(120,20,20,.12)';bd='#7f1d1d';col='#fecaca';lc='#f87171'}else{bg='rgba(10,10,10,.5)';bd='#151515';col='#444';lc='#222'}}
+                return(<button key={i} onClick={()=>pick(i)} disabled={ans!==null} style={{width:'100%',textAlign:'left',padding:isMobile?'12px 14px':'14px 16px',borderRadius:10,border:`1px solid ${bd}`,background:bg,color:col,fontFamily:'inherit',fontSize:isMobile?13.5:14.5,cursor:ans!==null?'default':'pointer',display:'flex',alignItems:'flex-start',gap:12,lineHeight:1.55,transition:'all .2s'}}>
+                  <span style={{fontFamily:'monospace',fontSize:11,fontWeight:500,marginTop:2,flexShrink:0,minWidth:14,color:lc}}>{L[i]}</span>
+                  <span style={{flex:1}}>{opt}</span>
+                  {ans!==null&&isC&&<span style={{flexShrink:0,color:'#4ade80',marginLeft:'auto'}}>✓</span>}
+                  {isW&&<span style={{flexShrink:0,color:'#f87171',marginLeft:'auto'}}>✗</span>}
+                </button>)})}
+            </div>
+            {show&&(<div style={{borderRadius:10,border:'1px solid #1a1a1a',background:'#0c0c0c',padding:'18px 20px',animation:'fadeUp .3s ease'}}>
+              <div style={{fontFamily:'monospace',fontSize:9.5,fontWeight:500,color:'#c8a96e',letterSpacing:'.12em',textTransform:'uppercase',marginBottom:10}}>EXPLANATION</div>
+              <p style={{fontSize:13.5,lineHeight:1.65,color:'#ccc',marginBottom:6}}><span style={{color:'#4ade80',fontWeight:600}}>Correct ({L[cur.a]}):</span> {cur.w}</p>
+              <p style={{fontSize:13,lineHeight:1.6,color:'#666'}}><span style={{color:'rgba(248,113,113,.5)',fontWeight:500}}>Common mistake:</span> {cur.x}</p>
+            </div>)}
+          </div>
+        </div>
+
+        <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'12px 20px',borderTop:'1px solid #1a1a1a',background:'rgba(10,10,10,.8)',flexShrink:0}}>
+          <button onClick={()=>go(-1)} disabled={idx===0} style={{padding:'9px 18px',borderRadius:8,border:idx===0?'1px solid transparent':'1px solid #2a2a2a',background:idx===0?'transparent':'#111',color:idx===0?'#2a2a2a':'#888',fontFamily:'inherit',fontSize:14,fontWeight:500,cursor:idx===0?'not-allowed':'pointer'}}>← Prev</button>
+          <button onClick={()=>go(1)} disabled={idx>=tot-1} style={{padding:'9px 18px',borderRadius:8,border:'none',background:idx>=tot-1?'transparent':'linear-gradient(135deg,#806030,#c8a96e)',color:idx>=tot-1?'#2a2a2a':'#050505',fontFamily:'inherit',fontSize:14,fontWeight:600,cursor:idx>=tot-1?'not-allowed':'pointer'}}>Next →</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
